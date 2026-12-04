@@ -1,0 +1,103 @@
+# 🧪 Casos de Teste — Football-Data API (v4)
+
+Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos riscos (`RSK-01` a `RSK-07`) e regras de negócio (`RN-01` a `RN-05`).
+
+---
+
+## CT-01 — Cálculo de Pontos e Jogos Disputados na Classificação
+* **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-02`
+* **Tipo:** Positivo / Integridade Matemática
+* **Dado** que possuo uma `FOOTBALL_API_KEY` válida e uma competição ativa no plano gratuito (ex.: `BSA` ou `PL`)
+* **Quando** envio `GET /v4/competitions/{code}/standings` com o header `X-Auth-Token`
+* **Então** a resposta deve retornar HTTP `200` e, para cada time na tabela, `points` deve ser igual a `(won * 3) + (draw * 1)` e `playedGames` deve ser igual a `won + draw + lost`.
+
+## CT-02 — Cálculo de Saldo de Gols e Ordenação da Tabela
+* **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-03`, `RN-05`
+* **Tipo:** Positivo / Caso de Borda (saldo zero/negativo e empates)
+* **Dado** que a consulta `GET /v4/competitions/{code}/standings` retorna a classificação completa
+* **Quando** inspeciono cada linha da tabela de classificação
+* **Então** `goalDifference` deve ser igual a `goalsFor - goalsAgainst` (incluindo valores negativos ou zero) e os itens devem estar ordenados de forma crescente por `position`.
+
+## CT-03 — Caso de Borda: Clube sem Pontos ou com Empate em Pontos
+* **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-05`
+* **Tipo:** Borda
+* **Dado** que a tabela de classificação contém clubes com pontuação igual ou zerada
+* **Quando** valido os campos `points`, `won`, `draw`, `lost` e `position`
+* **Então** nenhum campo numérico obrigatório deve ser nulo ou negativo, e `position` deve permanecer única e crescente sem duplicidade.
+
+## CT-04 — Autenticação com Token Válido
+* **Risco / Regra:** `RSK-02` (🟠 Alto)
+* **Tipo:** Positivo
+* **Dado** que informo o header `X-Auth-Token` com uma chave válida
+* **Quando** executo `GET /v4/competitions`
+* **Então** a API deve retornar HTTP `200` com a lista de competições disponíveis.
+
+## CT-05 — Autenticação com Token Ausente ou Inválido
+* **Risco / Regra:** `RSK-02` (🟠 Alto)
+* **Tipo:** Negativo
+* **Dado** que envio uma requisição para `GET /v4/competitions` sem o header `X-Auth-Token` ou com um token inválido/expirado
+* **Quando** recebo a resposta da API
+* **Então** o acesso não deve ser autorizado (`400`, `401` ou `403` conforme especificado) e a mensagem de erro não deve expor stack trace ou dados internos.
+
+## CT-06 — Consulta a Recurso Restrito no Plano Gratuito
+* **Risco / Regra:** `RSK-02` (🟠 Alto)
+* **Tipo:** Negativo / Permissão
+* **Dado** que utilizo uma chave do plano gratuito
+* **Quando** solicito uma competição ou recurso não habilitado no plano atual
+* **Então** a API deve responder com status de restrição/acesso negado (`403` ou `404`) de forma consistente e documentada.
+
+## CT-07 — Coerência de Placar em Partidas Finalizadas (`FINISHED`)
+* **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
+* **Tipo:** Positivo / Borda (`0x0`)
+* **Dado** que consulto `GET /v4/competitions/{code}/matches?status=FINISHED`
+* **Quando** avalio o objeto `score.fullTime` das partidas retornadas
+* **Então** todas as partidas devem possuir `status == "FINISHED"` e placares numéricos inteiros (`home` e `away` não nulos), incluindo empates `0x0`.
+
+## CT-08 — Coerência de Placar em Partidas Agendadas (`SCHEDULED`)
+* **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
+* **Tipo:** Positivo
+* **Dado** que consulto `GET /v4/competitions/{code}/matches?status=SCHEDULED`
+* **Quando** avalio o objeto `score.fullTime` das partidas ainda não realizadas
+* **Então** todas as partidas devem possuir `status == "SCHEDULED"` e placares nulos (`null`) em `score.fullTime.home` e `score.fullTime.away`.
+
+## CT-09 — Filtro por Rodada (`matchday`) Válida e Inválida
+* **Risco / Regra:** `RSK-04` (🟠 Alto)
+* **Tipo:** Positivo e Negativo / Valor Limite
+* **Dado** que consulto `GET /v4/competitions/{code}/matches`
+* **Quando** informo `matchday` válido (ex.: `matchday=1`) ou inválido/fora do intervalo (ex.: `matchday=999` ou `matchday=abc`)
+* **Então** para `matchday=1` devem retornar apenas partidas da 1ª rodada; para parâmetros inválidos a API deve retornar erro (`400` ou `404`) ou lista vazia conforme o parâmetro.
+
+## CT-10 — Filtro por Intervalo de Datas (`dateFrom` e `dateTo`)
+* **Risco / Regra:** `RSK-04` (🟠 Alto)
+* **Tipo:** Positivo e Negativo / Borda
+* **Dado** que consulto `GET /v4/competitions/{code}/matches` passando `dateFrom` e `dateTo`
+* **Quando** envio um intervalo válido ou um intervalo invertido (`dateFrom` posterior a `dateTo`)
+* **Então** para intervalo válido todas as partidas retornadas devem estar dentro do período; para intervalo invertido a API deve rejeitar (`400`) ou retornar sem violar o intervalo.
+
+## CT-11 — Combinação de Filtros (`status` + `matchday`)
+* **Risco / Regra:** `RSK-04` (🟠 Alto)
+* **Tipo:** Positivo
+* **Dado** que envio `GET /v4/competitions/{code}/matches?matchday=1&status=FINISHED`
+* **Quando** recebo o payload de resposta
+* **Então** cada partida retornada deve satisfazer simultaneamente `matchday == 1` e `status == "FINISHED"`.
+
+## CT-12 — Validação de Contrato / Schema JSON nos Endpoints Principais
+* **Risco / Regra:** `RSK-05` (🟠 Alto)
+* **Tipo:** Contrato
+* **Dado** que recebo respostas `200` de `/competitions`, `/standings` e `/matches`
+* **Quando** valido a estrutura e os tipos dos campos principais
+* **Então** todos os objetos e propriedades obrigatórias devem existir com os tipos esperados (`string`, `integer`, `array`, `object`).
+
+## CT-13 — Comportamento ao Exceder o Rate Limit (`HTTP 429`)
+* **Risco / Regra:** `RSK-06` (🟡 Médio)
+* **Tipo:** Borda / Resiliência
+* **Dado** que possuo uma chave do plano gratuito com limite por minuto
+* **Quando** disparo requisições sequenciais acima do limite permitido em curto intervalo
+* **Então** a API deve retornar HTTP `429 Too Many Requests` sem derrubar ou corromper respostas válidas anteriores.
+
+## CT-14 — Competição Inexistente (`404`) e Consulta de Artilharia (`scorers`)
+* **Risco / Regra:** `RSK-07` (🟢 Baixo)
+* **Tipo:** Negativo e Positivo
+* **Dado** que consulto um código de competição inexistente (`GET /v4/competitions/INVALID_CODE/standings`) ou a artilharia de uma competição válida (`GET /v4/competitions/{code}/scorers`)
+* **Quando** analiso o retorno da API
+* **Então** o código inexistente deve retornar HTTP `404 Not Found` e a artilharia válida deve retornar HTTP `200` com lista estruturada de artilheiros (`scorers`).
