@@ -50,7 +50,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** o acesso não deve ser autorizado (`400`, `401` ou `403` conforme especificado) e a mensagem de erro não deve expor stack trace ou dados internos.
 
 ## CT-06 — Consulta a Recurso Restrito no Plano Gratuito
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (07/12/2026 - `GET /v4/competitions`, HTTP `403`, `competition_code` não disponível no plano gratuito)
+* **Evidência:** [`evidences/ct-06-invalid-standing-403.PNG`](../evidences/ct-06-invalid-standing-403.PNG)
 * **Risco / Regra:** `RSK-02` (🟠 Alto)
 * **Tipo:** Negativo / Permissão
 * **Dado** que utilizo uma chave do plano gratuito
