@@ -5,7 +5,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 ---
 
 ## CT-01 — Cálculo de Pontos e Jogos Disputados na Classificação
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (07/12/2026 — `GET /v4/competitions/{code}/standings`, HTTP `200 OK`, cálculo `points` e `playedGames` conferido)
+* * **Evidência:** [`evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png`](../evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png)
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-02`
 * **Tipo:** Positivo / Integridade Matemática
 * **Dado** que possuo uma `FOOTBALL_API_KEY` válida e uma competição ativa no plano gratuito (ex.: `BSA` ou `PL`)
@@ -13,7 +14,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a resposta deve retornar HTTP `200` e, para cada time na tabela, `points` deve ser igual a `(won * 3) + (draw * 1)` e `playedGames` deve ser igual a `won + draw + lost`.
 
 ## CT-02 — Cálculo de Saldo de Gols e Ordenação da Tabela
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (07/12/2026 — `GET /v4/competitions/{code}/standings`, HTTP `200 OK`, `goalDifference` validado e tabela retornada por `position`)
+* **Evidência:** [`evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png`](../evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png)
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-03`, `RN-05`
 * **Tipo:** Positivo / Caso de Borda (saldo zero/negativo e empates)
 * **Dado** que a consulta `GET /v4/competitions/{code}/standings` retorna a classificação completa
@@ -21,7 +23,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** `goalDifference` deve ser igual a `goalsFor - goalsAgainst` (incluindo valores negativos ou zero) e os itens devem estar ordenados de forma crescente por `position`.
 
 ## CT-03 — Caso de Borda: Clube sem Pontos ou com Empate em Pontos
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (07/12/2026 - `GET /v4/competitions/{code}/standings`, HTTP `200 OK`, sem valores nulos ou negativos e ordenados por `position`)
+* **Evidência:** [`evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png`](../evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png)
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-05`
 * **Tipo:** Borda
 * **Dado** que a tabela de classificação contém clubes com pontuação igual ou zerada
