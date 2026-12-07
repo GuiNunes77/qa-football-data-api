@@ -6,7 +6,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 
 ## CT-01 — Cálculo de Pontos e Jogos Disputados na Classificação
 * **Status da Execução:** ✅ **Aprovado** (07/12/2026 — `GET /v4/competitions/{code}/standings`, HTTP `200 OK`, cálculo `points` e `playedGames` conferido)
-* * **Evidência:** [`evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png`](../evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png)
+* **Evidência:** [`evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png`](../evidences/ct-01-02-03-standings-math-pass-standings-edge-cases.png)
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-02`
 * **Tipo:** Positivo / Integridade Matemática
 * **Dado** que possuo uma `FOOTBALL_API_KEY` válida e uma competição ativa no plano gratuito (ex.: `BSA` ou `PL`)
