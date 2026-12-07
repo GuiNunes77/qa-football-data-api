@@ -38,7 +38,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve retornar HTTP `200` com a lista de competições disponíveis.
 
 ## CT-05 — Autenticação com Token Ausente ou Inválido
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (07/12/2026 — `GET /v4/competitions`, HTTP `400 Bad Request`)
+* **Evidência:** [`evidences/ct-05-auth-invalid-token-400.png`](../evidences/ct-05-auth-invalid-token-400.png)
 * **Risco / Regra:** `RSK-02` (🟠 Alto)
 * **Tipo:** Negativo
 * **Dado** que envio uma requisição para `GET /v4/competitions` sem o header `X-Auth-Token` ou com um token inválido/expirado
