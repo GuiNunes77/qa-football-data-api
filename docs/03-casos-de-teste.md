@@ -5,6 +5,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 ---
 
 ## CT-01 — Cálculo de Pontos e Jogos Disputados na Classificação
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-02`
 * **Tipo:** Positivo / Integridade Matemática
 * **Dado** que possuo uma `FOOTBALL_API_KEY` válida e uma competição ativa no plano gratuito (ex.: `BSA` ou `PL`)
@@ -12,6 +13,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a resposta deve retornar HTTP `200` e, para cada time na tabela, `points` deve ser igual a `(won * 3) + (draw * 1)` e `playedGames` deve ser igual a `won + draw + lost`.
 
 ## CT-02 — Cálculo de Saldo de Gols e Ordenação da Tabela
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-03`, `RN-05`
 * **Tipo:** Positivo / Caso de Borda (saldo zero/negativo e empates)
 * **Dado** que a consulta `GET /v4/competitions/{code}/standings` retorna a classificação completa
@@ -19,6 +21,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** `goalDifference` deve ser igual a `goalsFor - goalsAgainst` (incluindo valores negativos ou zero) e os itens devem estar ordenados de forma crescente por `position`.
 
 ## CT-03 — Caso de Borda: Clube sem Pontos ou com Empate em Pontos
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-01` (🔴 Crítico) | `RN-01`, `RN-05`
 * **Tipo:** Borda
 * **Dado** que a tabela de classificação contém clubes com pontuação igual ou zerada
@@ -26,6 +29,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** nenhum campo numérico obrigatório deve ser nulo ou negativo, e `position` deve permanecer única e crescente sem duplicidade.
 
 ## CT-04 — Autenticação com Token Válido
+* **Status da Execução:** ✅ **Aprovado** (07/12/2026 — `GET /v4/competitions`, HTTP `200 OK`, lista de competições retornada com sucesso)
+* **Evidência:** [`evidences/ct-04-auth-valid-token-200.png`](../evidences/ct-04-auth-valid-token-200.png)
 * **Risco / Regra:** `RSK-02` (🟠 Alto)
 * **Tipo:** Positivo
 * **Dado** que informo o header `X-Auth-Token` com uma chave válida
@@ -33,6 +38,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve retornar HTTP `200` com a lista de competições disponíveis.
 
 ## CT-05 — Autenticação com Token Ausente ou Inválido
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-02` (🟠 Alto)
 * **Tipo:** Negativo
 * **Dado** que envio uma requisição para `GET /v4/competitions` sem o header `X-Auth-Token` ou com um token inválido/expirado
@@ -40,6 +46,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** o acesso não deve ser autorizado (`400`, `401` ou `403` conforme especificado) e a mensagem de erro não deve expor stack trace ou dados internos.
 
 ## CT-06 — Consulta a Recurso Restrito no Plano Gratuito
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-02` (🟠 Alto)
 * **Tipo:** Negativo / Permissão
 * **Dado** que utilizo uma chave do plano gratuito
@@ -47,6 +54,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve responder com status de restrição/acesso negado (`403` ou `404`) de forma consistente e documentada.
 
 ## CT-07 — Coerência de Placar em Partidas Finalizadas (`FINISHED`)
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
 * **Tipo:** Positivo / Borda (`0x0`)
 * **Dado** que consulto `GET /v4/competitions/{code}/matches?status=FINISHED`
@@ -54,6 +62,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** todas as partidas devem possuir `status == "FINISHED"` e placares numéricos inteiros (`home` e `away` não nulos), incluindo empates `0x0`.
 
 ## CT-08 — Coerência de Placar em Partidas Agendadas (`SCHEDULED`)
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
 * **Tipo:** Positivo
 * **Dado** que consulto `GET /v4/competitions/{code}/matches?status=SCHEDULED`
@@ -61,6 +70,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** todas as partidas devem possuir `status == "SCHEDULED"` e placares nulos (`null`) em `score.fullTime.home` e `score.fullTime.away`.
 
 ## CT-09 — Filtro por Rodada (`matchday`) Válida e Inválida
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo e Negativo / Valor Limite
 * **Dado** que consulto `GET /v4/competitions/{code}/matches`
@@ -68,6 +78,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** para `matchday=1` devem retornar apenas partidas da 1ª rodada; para parâmetros inválidos a API deve retornar erro (`400` ou `404`) ou lista vazia conforme o parâmetro.
 
 ## CT-10 — Filtro por Intervalo de Datas (`dateFrom` e `dateTo`)
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo e Negativo / Borda
 * **Dado** que consulto `GET /v4/competitions/{code}/matches` passando `dateFrom` e `dateTo`
@@ -75,6 +86,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** para intervalo válido todas as partidas retornadas devem estar dentro do período; para intervalo invertido a API deve rejeitar (`400`) ou retornar sem violar o intervalo.
 
 ## CT-11 — Combinação de Filtros (`status` + `matchday`)
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo
 * **Dado** que envio `GET /v4/competitions/{code}/matches?matchday=1&status=FINISHED`
@@ -82,6 +94,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** cada partida retornada deve satisfazer simultaneamente `matchday == 1` e `status == "FINISHED"`.
 
 ## CT-12 — Validação de Contrato / Schema JSON nos Endpoints Principais
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-05` (🟠 Alto)
 * **Tipo:** Contrato
 * **Dado** que recebo respostas `200` de `/competitions`, `/standings` e `/matches`
@@ -89,6 +102,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** todos os objetos e propriedades obrigatórias devem existir com os tipos esperados (`string`, `integer`, `array`, `object`).
 
 ## CT-13 — Comportamento ao Exceder o Rate Limit (`HTTP 429`)
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-06` (🟡 Médio)
 * **Tipo:** Borda / Resiliência
 * **Dado** que possuo uma chave do plano gratuito com limite por minuto
@@ -96,6 +110,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve retornar HTTP `429 Too Many Requests` sem derrubar ou corromper respostas válidas anteriores.
 
 ## CT-14 — Competição Inexistente (`404`) e Consulta de Artilharia (`scorers`)
+* **Status da Execução:** ⏳ Pendente
 * **Risco / Regra:** `RSK-07` (🟢 Baixo)
 * **Tipo:** Negativo e Positivo
 * **Dado** que consulto um código de competição inexistente (`GET /v4/competitions/INVALID_CODE/standings`) ou a artilharia de uma competição válida (`GET /v4/competitions/{code}/scorers`)
