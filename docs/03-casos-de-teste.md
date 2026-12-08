@@ -59,12 +59,18 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve responder com status de restrição/acesso negado (`403` ou `404`) de forma consistente e documentada.
 
 ## CT-07 — Coerência de Placar em Partidas Finalizadas (`FINISHED`)
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (08/12/2026)
+* **Evidências:** 
+  * [`evidences/ct-06-restricted-subresource-403.png`](../evidences/ct-06-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
+  * [`evidences/ct-07-matches-empty-window.png`](../evidences/ct-07-matches-empty-window.png) (Retorno `200 OK` com `count: 0` na rota raiz `/v4/matches`)
 * **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
 * **Tipo:** Positivo / Borda (`0x0`)
 * **Dado** que consulto `GET /v4/competitions/{code}/matches?status=FINISHED`
 * **Quando** avalio o objeto `score.fullTime` das partidas retornadas
 * **Então** todas as partidas devem possuir `status == "FINISHED"` e placares numéricos inteiros (`home` e `away` não nulos), incluindo empates `0x0`.
+* **Resultado Obtido & Observação Técnica:**
+  1. Os endpoints granulares por competição (`GET /v4/competitions/BSA/matches` e `GET /v4/competitions/PL/matches`) retornaram **HTTP `403 Forbidden`** (`"The resource you are looking for is restricted and apparently not within your permissions"`), confirmando restrição de assinatura do plano gratuito para subrecursos aninhados.
+  2. Como alternativa, foi testada a rota raiz `GET /v4/matches`, que retornou **HTTP `200 OK`**, porém com `resultSet.count: 0` e `matches: []` na janela disponível do plano gratuito, impossibilitando a verificação matemática de placares encerrados (`HOME_TEAM` / `AWAY_TEAM` / `DRAW`) sem elevar o nível da assinatura.
 
 ## CT-08 — Coerência de Placar em Partidas Agendadas (`SCHEDULED`)
 * **Status da Execução:** ⏳ Pendente
