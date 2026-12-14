@@ -22,12 +22,12 @@ Este documento apresenta o consolidado da execução de testes manuais explorat�
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **RSK-01** *(Crítico)* | Classificação e Integridade Matemática (`RN-01`–`RN-03`, `RN-05`) | `CT-01`, `CT-02`, `CT-03` | *3* | *3* | *0* | *0* |
 | **RSK-02** *(Alto)* | Autenticação (`X-Auth-Token`) e Plano Gratuito | `CT-04`, `CT-05`, `CT-06` | *3* | *3* | *0* | *0* |
-| **RSK-03** *(Alto)* | Coerência de Partidas e Placares (`RN-04`) | `CT-07`, `CT-08` | *(x)* | *(x)* | *(x)* | *(x)* |
-| **RSK-04** *(Alto)* | Filtros de Consulta (`status`, `matchday`, datas) | `CT-09`, `CT-10`, `CT-11` | *(x)* | *(x)* | *(x)* | *(x)* |
-| **RSK-05** *(Alto)* | Contrato e Schema JSON | `CT-12` | *(x)* | *(x)* | *(x)* | *(x)* |
-| **RSK-06** *(Médio)* | Controle de Taxa (`Rate Limit` / `HTTP 429`) | `CT-13` | *(x)* | *(x)* | *(x)* | *(x)* |
-| **RSK-07** *(Baixo)* | Artilharia (`scorers`) e Recursos Inexistentes (`404`) | `CT-14` | *(x)* | *(x)* | *(x)* | *(x)* |
-| **Total** | **Cobertura Geral (`CT-01` a `CT-14`)** | **14** | *6* | *6* | *(x)* | *(x)* |
+| **RSK-03** *(Alto)* | Coerência de Partidas e Placares (`RN-04`) | `CT-07`, `CT-08` | *2* | *0* | *0* | *2* |
+| **RSK-04** *(Alto)* | Filtros de Consulta (`status`, `matchday`, datas) | `CT-09`, `CT-10`, `CT-11` | *3* | *0* | *0* | *3* |
+| **RSK-05** *(Alto)* | Contrato e Schema JSON | `CT-12` | *1* | *1* | *0* | *0* |
+| **RSK-06** *(Médio)* | Controle de Taxa (`Rate Limit` / `HTTP 429`) | `CT-13` | *1* | *1* | *0* | *0* |
+| **RSK-07** *(Baixo)* | Artilharia (`scorers`) e Recursos Inexistentes (`404`) | `CT-14` | *1* | *1* | *0* | *0* |
+| **Total** | **Cobertura Geral (`CT-01` a `CT-14`)** | **14** | *14* | *9* | *0* | *5* |
 
 ---
 
@@ -53,5 +53,5 @@ Este documento apresenta o consolidado da execução de testes manuais explorat�
 ## 5. Critérios de Decisão e Parecer Final
 
 * **Critério de Aprovação (Go):** Zero defeitos de severidade **Crítica** ou **Alta** sem mitigação em `RSK-01` a `RSK-05` e 100% dos cenários críticos/altos executados.
-* **Parecer do Ciclo:** *(Selecionar: **APROVADO** | **APROVADO COM RESSALVAS** | **NÃO APROVADO**)*
-* **Justificativa Técnica:** *(Descrever de forma objetiva o nível de confiança nos dados consultados, o comportamento observado nas regras de negócio e o plano de acompanhamento para eventuais defeitos de severidade Média ou Baixa registrados em `04-bug-reports.md`.)*
+* **Parecer do Ciclo:** **APROVADO COM RESSALVAS**
+* **Justificativa Técnica:** *Muitas rotas bloqueadas pelo plano gratuito, assim não é possível validar a maioria dos cenários e limita a exploração.*
