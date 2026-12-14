@@ -6,7 +6,7 @@
 | **Alvo do Teste** | Football-Data.org REST API (`https://api.football-data.org/v4`) |
 | **Ciclo / Versão** | Ciclo 1 — Validação de Endpoints de Consulta v4 |
 | **Responsável** | Guilherme Nunes Santana (ISTQB® CTFL) |
-| **Data de Emissão** | *Em andamento* |
+| **Data de Emissão** | *Concluído* |
 
 ---
 
