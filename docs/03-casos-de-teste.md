@@ -73,7 +73,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
   2. Como alternativa, foi testada a rota raiz `GET /v4/matches`, que retornou **HTTP `200 OK`**, porém com `resultSet.count: 0` e `matches: []` na janela disponível do plano gratuito, impossibilitando a verificação matemática de placares encerrados (`HOME_TEAM` / `AWAY_TEAM` / `DRAW`) sem elevar o nível da assinatura.
 
 ## CT-08 — Coerência de Placar em Partidas Agendadas (`SCHEDULED`)
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
 * **Tipo:** Positivo
 * **Dado** que consulto `GET /v4/competitions/{code}/matches?status=SCHEDULED`
@@ -81,7 +82,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** todas as partidas devem possuir `status == "SCHEDULED"` e placares nulos (`null`) em `score.fullTime.home` e `score.fullTime.away`.
 
 ## CT-09 — Filtro por Rodada (`matchday`) Válida e Inválida
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo e Negativo / Valor Limite
 * **Dado** que consulto `GET /v4/competitions/{code}/matches`
@@ -89,7 +91,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** para `matchday=1` devem retornar apenas partidas da 1ª rodada; para parâmetros inválidos a API deve retornar erro (`400` ou `404`) ou lista vazia conforme o parâmetro.
 
 ## CT-10 — Filtro por Intervalo de Datas (`dateFrom` e `dateTo`)
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo e Negativo / Borda
 * **Dado** que consulto `GET /v4/competitions/{code}/matches` passando `dateFrom` e `dateTo`
@@ -97,7 +100,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** para intervalo válido todas as partidas retornadas devem estar dentro do período; para intervalo invertido a API deve rejeitar (`400`) ou retornar sem violar o intervalo.
 
 ## CT-11 — Combinação de Filtros (`status` + `matchday`)
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo
 * **Dado** que envio `GET /v4/competitions/{code}/matches?matchday=1&status=FINISHED`
@@ -105,7 +109,11 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** cada partida retornada deve satisfazer simultaneamente `matchday == 1` e `status == "FINISHED"`.
 
 ## CT-12 — Validação de Contrato / Schema JSON nos Endpoints Principais
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (14/12/2026 - `/competitions`, `/standings` e `/matches`, HTTP `200`)
+* **Evidência:**
+  * [`evidences/ct-12-competitions-200.png`](../evidences/ct-12-competitions-200.png)
+  * [`evidences/ct-12-matchs-200.png`](../evidences/ct-12-matchs-200.png)
+  * [`evidences/ct-12-standings-200.png`](../evidences/ct-12-standings-200.png)
 * **Risco / Regra:** `RSK-05` (🟠 Alto)
 * **Tipo:** Contrato
 * **Dado** que recebo respostas `200` de `/competitions`, `/standings` e `/matches`
@@ -113,7 +121,8 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** todos os objetos e propriedades obrigatórias devem existir com os tipos esperados (`string`, `integer`, `array`, `object`).
 
 ## CT-13 — Comportamento ao Exceder o Rate Limit (`HTTP 429`)
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ✅ **Aprovado** (14/12/2026 - HTTP `429`)
+* **Evidência:** [`evidences/ct-13-rate-limit-429.png`](../evidences/ct-13-rate-limit-429.png)
 * **Risco / Regra:** `RSK-06` (🟡 Médio)
 * **Tipo:** Borda / Resiliência
 * **Dado** que possuo uma chave do plano gratuito com limite por minuto
@@ -121,7 +130,10 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve retornar HTTP `429 Too Many Requests` sem derrubar ou corromper respostas válidas anteriores.
 
 ## CT-14 — Competição Inexistente (`404`) e Consulta de Artilharia (`scorers`)
-* **Status da Execução:** ⏳ Pendente
+* **Status da Execução:** ⚠️ Parcialmente Aprovado / Bloqueado (`invalid_competition`, HTTP `404`, `/scores`, HTTP `403`)
+* **Evidência:**
+  * [`evidences/ct-14a-invalid-competition-404.png`](../evidences/ct-14a-invalid-competition-404.png)
+  * [`evidences/ct-14b-scorers-response-403.png`](../evidences/ct-14b-scorers-response-403.png)
 * **Risco / Regra:** `RSK-07` (🟢 Baixo)
 * **Tipo:** Negativo e Positivo
 * **Dado** que consulto um código de competição inexistente (`GET /v4/competitions/INVALID_CODE/standings`) ou a artilharia de uma competição válida (`GET /v4/competitions/{code}/scorers`)
