@@ -73,7 +73,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
   2. Como alternativa, foi testada a rota raiz `GET /v4/matches`, que retornou **HTTP `200 OK`**, porém com `resultSet.count: 0` e `matches: []` na janela disponível do plano gratuito, impossibilitando a verificação matemática de placares encerrados (`HOME_TEAM` / `AWAY_TEAM` / `DRAW`) sem elevar o nível da assinatura.
 
 ## CT-08 — Coerência de Placar em Partidas Agendadas (`SCHEDULED`)
-* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (14/12/2026)
 * **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-03` (🟠 Alto) | `RN-04`
 * **Tipo:** Positivo
@@ -82,7 +82,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** todas as partidas devem possuir `status == "SCHEDULED"` e placares nulos (`null`) em `score.fullTime.home` e `score.fullTime.away`.
 
 ## CT-09 — Filtro por Rodada (`matchday`) Válida e Inválida
-* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (14/12/2026)
 * **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo e Negativo / Valor Limite
@@ -91,7 +91,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** para `matchday=1` devem retornar apenas partidas da 1ª rodada; para parâmetros inválidos a API deve retornar erro (`400` ou `404`) ou lista vazia conforme o parâmetro.
 
 ## CT-10 — Filtro por Intervalo de Datas (`dateFrom` e `dateTo`)
-* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (14/12/2026)
 * **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo e Negativo / Borda
@@ -100,7 +100,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** para intervalo válido todas as partidas retornadas devem estar dentro do período; para intervalo invertido a API deve rejeitar (`400`) ou retornar sem violar o intervalo.
 
 ## CT-11 — Combinação de Filtros (`status` + `matchday`)
-* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (04/12/2026)
+* **Status da Execução:** 🚫 **Bloqueado por Restrição de Plano / Massa de Dados** (14/12/2026)
 * **Evidências:** [`evidences/ct-08-restricted-subresource-403.png`](../evidences/ct-08-restricted-subresource-403.png) (Bloqueio `403` nos subrecursos `/competitions/{code}/matches`)
 * **Risco / Regra:** `RSK-04` (🟠 Alto)
 * **Tipo:** Positivo
@@ -130,7 +130,7 @@ Cenários modelados em formato **BDD (`Dado / Quando / Então`)** rastreados aos
 * **Então** a API deve retornar HTTP `429 Too Many Requests` sem derrubar ou corromper respostas válidas anteriores.
 
 ## CT-14 — Competição Inexistente (`404`) e Consulta de Artilharia (`scorers`)
-* **Status da Execução:** ⚠️ Parcialmente Aprovado / Bloqueado (`invalid_competition`, HTTP `404`, `/scores`, HTTP `403`)
+* **Status da Execução:** ⚠️ Parcialmente Aprovado / Bloqueado (14-12-2026 - `invalid_competition`, HTTP `404`, `/scores`, HTTP `403`)
 * **Evidência:**
   * [`evidences/ct-14a-invalid-competition-404.png`](../evidences/ct-14a-invalid-competition-404.png)
   * [`evidences/ct-14b-scorers-response-403.png`](../evidences/ct-14b-scorers-response-403.png)
